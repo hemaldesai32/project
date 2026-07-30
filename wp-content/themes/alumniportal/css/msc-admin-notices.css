@@ -1,0 +1,120 @@
+/* msc-admin-notices.css
+ * Polished success/error notice design for the Alumni Registrations admin page.
+ * Enqueued only on that specific admin page (see PHP enqueue code).
+ */
+
+.msc-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 18px;
+	border-radius: 8px;
+	margin: 16px 0 20px;
+	font-size: 14px;
+	line-height: 1.5;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+	opacity: 0;
+	transform: translateY(-8px);
+	animation: mscNoticeSlideIn 0.3s ease forwards;
+	position: relative;
+}
+
+@keyframes mscNoticeSlideIn {
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.msc-notice.msc-notice-fading {
+	transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease, margin 0.4s ease, padding 0.4s ease;
+	opacity: 0;
+	transform: translateY(-8px);
+	max-height: 0;
+	margin: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	overflow: hidden;
+}
+
+.msc-notice-icon {
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 700;
+	color: #fff;
+	margin-top: 1px;
+}
+
+.msc-notice-body {
+	flex: 1;
+}
+
+.msc-notice-body strong {
+	display: block;
+	margin-bottom: 2px;
+	font-size: 14px;
+}
+
+.msc-notice-body ul {
+	margin: 4px 0 0;
+	padding-left: 18px;
+}
+
+.msc-notice-close {
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-size: 16px;
+	line-height: 1;
+	color: inherit;
+	opacity: 0.5;
+	padding: 0;
+	margin-left: 8px;
+}
+
+.msc-notice-close:hover {
+	opacity: 1;
+}
+
+/* ---- Success ---- */
+.msc-notice-success {
+	background: #eafaf1;
+	border: 1px solid #a7e5c4;
+	color: #1a6b45;
+}
+.msc-notice-success .msc-notice-icon {
+	background: #00a32a;
+}
+
+/* ---- Error ---- */
+.msc-notice-error {
+	background: #fdeeea;
+	border: 1px solid #f3b9a8;
+	color: #a3341c;
+}
+.msc-notice-error .msc-notice-icon {
+	background: #d63638;
+}
+
+/* ---- Progress bar (shows time remaining before auto-dismiss) ---- */
+.msc-notice-progress {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	height: 3px;
+	background: currentColor;
+	opacity: 0.3;
+	border-radius: 0 0 8px 8px;
+	animation: mscNoticeProgress 5s linear forwards;
+}
+
+@keyframes mscNoticeProgress {
+	from { width: 100%; }
+	to { width: 0%; }
+}
