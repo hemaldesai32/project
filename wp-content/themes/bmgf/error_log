@@ -1,0 +1,8 @@
+[08-Apr-2023 02:04:37 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function get_header() in /home1/incorpcw/bmgf.pixielit.in/wp-content/themes/bmgf/index.php:15
+Stack trace:
+#0 {main}
+  thrown in /home1/incorpcw/bmgf.pixielit.in/wp-content/themes/bmgf/index.php on line 15
+[08-Apr-2023 02:13:35 America/Chicago] PHP Fatal error:  Uncaught Error: Call to undefined function get_header() in /home1/incorpcw/bmgf.pixielit.in/wp-content/themes/bmgf/index.php:15
+Stack trace:
+#0 {main}
+  thrown in /home1/incorpcw/bmgf.pixielit.in/wp-content/themes/bmgf/index.php on line 15

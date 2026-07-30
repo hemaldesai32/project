@@ -1,0 +1,33 @@
+name: Deploy WordPress to Hostinger
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install SSH Key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          ssh-keyscan -p ${{ secrets.PORT }} ${{ secrets.HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy wp-content
+        run: |
+          rsync -az \
+            --delete \
+            --exclude='uploads/' \
+            --exclude='cache/' \
+            --exclude='ai1wm-backups/' \
+            -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -p ${{ secrets.PORT }}" \
+            ./wp-content/ \
+            ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/home/u472962479/domains/pixielit.in/public_html/test/mscalumini/wp-content/

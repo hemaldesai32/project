@@ -1,0 +1,16 @@
+= 1.86 =
+* Fix browser file upload broken by missing chunked upload handler
+* Fix the "I need help" contact form not opening on the reset and schedules pages
+
+= 1.85 =
+* Add permission check for `admin_post_*`
+
+= 1.84 =
+* Fixed fatal TypeError when activating extensions with Divi 5 active on PHP 8
+* Fixed database instance creation method
+
+= 1.83 =
+* Add support for custom db prefixed tables on export
+
+= 1.82 =
+* Add support for 2025 theme in reset functionality
