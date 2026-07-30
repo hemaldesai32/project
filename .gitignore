@@ -1,0 +1,50 @@
+# WordPress Core
+/wp-admin/
+/wp-includes/
+
+# WordPress Root Files
+index.php
+license.txt
+readme.html
+xmlrpc.php
+wp-*.php
+!wp-config-sample.php
+
+# Configuration
+wp-config.php
+.env
+
+# Uploads
+/wp-content/uploads/
+
+# Cache
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/ai1wm-backups/
+/wp-content/backups/
+/wp-content/backup-db/
+
+# Logs
+*.log
+debug.log
+
+# Node
+node_modules/
+
+# Composer
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Keep only custom development folders
+!wp-content/themes/
+!wp-content/plugins/
+!wp-content/mu-plugins/
+
+.htaccess
