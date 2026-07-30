@@ -21,17 +21,13 @@ jobs:
 
           ssh-keyscan -p ${{ secrets.PORT }} ${{ secrets.HOST }} >> ~/.ssh/known_hosts
 
-      - name: Deploy to Hostinger
+      - name: Deploy wp-content
         run: |
           rsync -az \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='node_modules/' \
-            --exclude='.env' \
-            --exclude='wp-config.php' \
-            --exclude='wp-content/uploads/' \
-            --exclude='wp-content/cache/' \
-            --exclude='wp-content/ai1wm-backups/' \
-            -e "ssh -i ~/.ssh/id_ed25519 -p ${{ secrets.PORT }}" \
-            ./ \
-            ${{ secrets.USERNAME }}@${{ secrets.HOST }}:${{ secrets.TARGET_DIR }}/
+            --delete \
+            --exclude='uploads/' \
+            --exclude='cache/' \
+            --exclude='ai1wm-backups/' \
+            -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -p ${{ secrets.PORT }}" \
+            ./wp-content/ \
+            ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/home/u472962479/domains/pixielit.in/public_html/test/mscalumini/wp-content/
