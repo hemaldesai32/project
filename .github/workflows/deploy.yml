@@ -3,7 +3,7 @@ name: Deploy WordPress to Hostinger
 on:
   push:
     branches:
-      - develop
+      - main
 
 jobs:
   deploy:
